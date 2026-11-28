@@ -1,315 +1,191 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bhagwal Weather Dashboard</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-<style>
-body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f4f4f4; }
-header { background:#1e3a8a; color:white; text-align:center; padding:20px; }
-#map { height:400px; margin:20px auto; max-width:700px; border-radius:12px; }
-.forecast-container { max-width:700px; margin:20px auto; display:flex; justify-content:center; flex-wrap:wrap; gap:10px; }
-.widget-card { background:#4299e1; color:white; padding:15px; border-radius:10px; width:120px; text-align:center; box-shadow:0 3px 6px rgba(0,0,0,0.15); }
-.widget-card img { width:50px; height:50px; }
-footer { text-align:center; margin:20px; color:#555; font-size:0.9em; }
-</style>
-</head>
-<body>
-
-<header>
-<h1>Bhagwal Weather Dashboard</h1>
-<p>Kharian Tehsil, Gujrat District, Punjab, Pakistan</p>
-</header>
-
-<div id="map"></div>
-
-<div class="forecast-container" id="forecast-container">
-  <!-- 7-day forecast cards will appear here -->
-</div>
-
-<footer>
-<p>Powered by <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap</a></p>
-<p>© 2025 Bhagwal Weather Dashboard</p>
-</footer>
-
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-<script>
-// Bhagwal coordinates
-const bhagwal = { name:"Bhagwal", lat:32.82139585833284, lon:73.9552418499999 };
-
-// Initialize map
-const map = L.map('map').setView([bhagwal.lat, bhagwal.lon], 12);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19,
-  attribution: '© OpenStreetMap contributors'
-}).addTo(map);
-
-// OpenWeatherMap temperature overlay
-L.tileLayer(`https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=2be72ffaa3b107ec1563e3f0061d687e`, {
-  attribution: 'Weather data © OpenWeatherMap',
-  opacity: 0.5
-}).addTo(map);
-
-// Add Bhagwal pin
-L.marker([bhagwal.lat, bhagwal.lon]).addTo(map).bindPopup(`<b>${bhagwal.name}</b>`).openPopup();
-
-// ---------------------
-// Fetch 7-day forecast dynamically from Vercel serverless function
-const forecastContainer = document.getElementById("forecast-container");
-const proxyUrl = "<YOUR_VERCEL_URL>/api/weather?lat=32.82139585833284&lon=73.9552418499999";
-
-fetch(proxyUrl)
-  .then(res => res.json())
-  .then(data => {
-    data.daily.slice(0,7).forEach(day => {
-      const date = new Date(day.dt*1000);
-      const card = document.createElement("div");
-      card.className = "widget-card";
-      card.innerHTML = `
-        <p>${date.toLocaleDateString('en-US', { weekday: 'short' })}</p>
-        <img src="https://openweathermap.org/img/wn/${day.weather[0].icon}.png" alt="${day.weather[0].main}" />
-        <p>${Math.round(day.temp.day)}°C</p>
-        <p>${day.weather[0].main}</p>
-      `;
-      forecastContainer.appendChild(card);
-    });
-  })
-  .catch(err => {
-    console.error("Error loading weather:", err);
-    forecastContainer.innerHTML = "<p>Failed to load Bhagwal weather. Check API key, Vercel deployment, or internet.</p>";
-  });
-</script>
-
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bhagwal, in Kharian Tehsil, Gujrat District, Punjab, Pakistan</title>
-  <meta name="description" content="Bhagwal, in Kharian Tehsil, Gujrat District, Punjab, Pakistan. Explore population, literacy, households, map, connectivity, and nearby villages.">
-  <meta name="keywords" content="Bhagwal Pakistan, UC-92, Kharian Tehsil, Gujrat, Punjab, Digital Village, Vici.org, Map, Population, Literacy, Households">
-  <meta name="author" content="Bhagwal Digital Village Project">
-
-  <!-- Canonical & Alternate -->
-  <link rel="canonical" href="https://murshad87.github.io/Bhagwal-website/">
-  <link rel="alternate" href="https://vici.org/vici/101059/?lang=en" hreflang="en">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Bhagwal, in Kharian Tehsil, Gujrat District, Punjab, Pakistan">
-  <meta property="og:description" content="Explore Bhagwal, a village in Kharian Tehsil, Gujrat District, Punjab, Pakistan. Population, literacy, households, map, connectivity, and nearby villages.">
-  <meta property="og:type" content="place">
-  <meta property="og:url" content="https://murshad87.github.io/Bhagwal-website/">
-  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/3/37/Jamia_Masjid_Gulzar-e_Madina_Bhagwal.jpg">
-  <meta property="og:locale" content="en_PK">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Bhagwal, in Kharian Tehsil, Gujrat District, Punjab, Pakistan">
-  <meta name="twitter:description" content="Bhagwal village (UC-92), Kharian Tehsil, Gujrat District, Punjab Pakistan. Digital profile, map, population, literacy, and connectivity.">
-  <meta name="twitter:image" content="https://upload.wikimedia.org/wikipedia/commons/3/37/Jamia_Masjid_Gulzar-e_Madina_Bhagwal.jpg">
-
-  <!-- Mobile + PWA -->
-  <meta name="theme-color" content="#00703C">
-  <link rel="apple-touch-icon" href="/assets/icons/bhagwal-icon.png">
-  <link rel="icon" href="/assets/icons/bhagwal-icon.png" type="image/png">
-
-  <!-- Geo -->
-  <meta name="geo.region" content="PK-PB">
-  <meta name="geo.placename" content="Bhagwal, Gujrat">
-  <meta name="geo.position" content="32.82238;73.955612">
-  <meta name="ICBM" content="32.82238, 73.955612">
-
-  <!-- Schema.org -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Place",
-    "name": "Bhagwal, in Kharian Tehsil, Gujrat District, Punjab, Pakistan",
-    "description": "Bhagwal, in Kharian Tehsil, Gujrat District, Punjab, Pakistan, is a village and Union Council 92.",
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 32.82238,
-      "longitude": 73.955612
-    },
-    "containedInPlace": {
-      "@type": "AdministrativeArea",
-      "name": "Kharian Tehsil, Gujrat District, Punjab, Pakistan"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Bhagwal",
-      "addressRegion": "Punjab",
-      "addressCountry": "PK"
-    },
-    "image": "https://upload.wikimedia.org/wikipedia/commons/3/37/Jamia_Masjid_Gulzar-e_Madina_Bhagwal.jpg",
-    "sameAs": [
-      "https://vici.org/vici/101059/?lang=en",
-      "https://en.wikipedia.org/wiki/Bhagwal",
-      "https://goo.gl/maps/wPUcBySxJnrEyyq36",
-      "https://github.com/Murshad87/Bhagwal-website"
-    ],
-    "url": "https://murshad87.github.io/Bhagwal-website/"
-  }
-  </script>
-
+  <title>Bhagwal Weather Dashboard | Kharian, Gujrat</title>
+  <meta name="description" content="Live weather forecast and interactive map for Bhagwal, Kharian Tehsil, Gujrat District, Punjab, Pakistan.">
+  <link rel="stylesheet" href="https://unpkg.com" />
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      max-width: 900px;
-      margin: auto;
-      padding: 15px;
-      background: #f9f9f9;
-      color: #333;
-    }
-    a { color: #00703C; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    h1, h2 { color: #00582C; }
-    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-    th { background: #00703C; color: #fff; }
-    ul { list-style-type: disc; margin-left: 20px; }
-    iframe { border-radius: 8px; margin-bottom: 20px; }
-    footer { text-align: center; font-size: 0.9em; color: #555; margin-top: 30px; }
-    .faq p { margin-bottom: 10px; }
-
-    .sticky-header {
-      position: sticky;
-      top: 0;
-      background: #00703C;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #1e293b; line-height: 1.6; }
+    
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: white;
-      padding: 10px;
-      font-size: 1.2em;
-      font-weight: bold;
-      z-index: 9999;
       text-align: center;
+      padding: 25px 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 5px; }
+    header p { font-size: 0.95rem; opacity: 0.9; }
+
+    .container { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+
+    /* Current Weather Card */
+    .current-weather {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .current-temp { font-size: 2.8rem; font-weight: bold; color: #1e3a8a; }
+    .current-details { font-size: 0.95rem; color: #475569; }
+    .current-icon { font-size: 3rem; }
+
+    /* 7-Day Forecast */
+    .section-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 12px; color: #0f172a; }
+    .forecast-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+    .widget-card {
+      background: white;
+      border-radius: 12px;
+      padding: 15px 10px;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+      border-top: 4px solid #3b82f6;
+    }
+    .widget-card .day { font-weight: bold; color: #1e3a8a; font-size: 0.95rem; }
+    .widget-card .icon { font-size: 2rem; margin: 8px 0; }
+    .widget-card .temp { font-weight: bold; font-size: 1.05rem; }
+    .widget-card .desc { font-size: 0.8rem; color: #64748b; margin-top: 4px; }
+
+    /* Map */
+    #map {
+      height: 360px;
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
     }
 
-    .breadcrumb-buttons button {
-      background: #00703C;
-      color: white;
-      border: none;
-      padding: 5px 10px;
-      margin: 2px;
-      cursor: pointer;
-      border-radius: 4px;
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #64748b;
+      font-size: 0.85rem;
     }
-    .breadcrumb-buttons button:hover { background: #00582C; }
-
-    .dropdown {
-      display: inline-block;
-      position: relative;
-    }
-    .dropdown-content {
-      display: none;
-      position: absolute;
-      background: #f0f0f0;
-      padding: 5px;
-      border: 1px solid #ccc;
-      z-index: 10;
-      min-width: 150px;
-    }
-    .dropdown-content a {
-      display: block;
-      color: #00703C;
-      text-decoration: none;
-      margin: 2px 0;
-    }
-    .dropdown-content a:hover { text-decoration: underline; }
-
-    @media screen and (max-width: 600px) {
-      body { padding: 10px; }
-      table, th, td { font-size: 0.9em; }
-      .sticky-header { font-size: 1em; }
-      .breadcrumb-buttons button { font-size: 0.9em; padding: 4px 8px; }
-    }
+    footer a { color: #2563eb; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .error-msg { color: #dc2626; font-weight: 500; text-align: center; padding: 15px; }
   </style>
 </head>
 <body>
 
-  <div class="sticky-header">
-    Bhagwal, in Kharian Tehsil, Gujrat District, Punjab, Pakistan
+<header>
+  <h1>Bhagwal Weather Dashboard</h1>
+  <p>بھگوال — Kharian Tehsil, Gujrat District, Punjab, Pakistan</p>
+</header>
+
+<div class="container">
+  <!-- Live Current Weather -->
+  <div class="current-weather" id="current-weather">
+    <p>Loading live Bhagwal weather...</p>
   </div>
 
-  <!-- Breadcrumb buttons -->
-  <div class="breadcrumb-buttons">
-    <button onclick="window.open('https://murshad87.github.io/Bhagwal-website/','_blank')">Home</button>
-    <button onclick="window.open('https://en.wikipedia.org/wiki/Punjab,_Pakistan','_blank')">Punjab</button>
-    <button onclick="window.open('https://en.wikipedia.org/wiki/Gujrat_District','_blank')">Gujrat</button>
-    <div class="dropdown">
-      <button onclick="toggleDropdown()">Kharian Tehsil ▼</button>
-      <div id="kharianDropdown" class="dropdown-content">
-        <a href="https://goo.gl/maps/wPUcBySxJnrEyyq36" target="_blank">Google Map</a>
-        <a href="https://en.wikipedia.org/wiki/Kharian_Tehsil" target="_blank">Wikipedia</a>
-      </div>
-    </div>
-    <button onclick="window.open('https://goo.gl/maps/wPUcBySxJnrEyyq36','_blank')">Bhagwal</button>
-  </div>
+  <!-- 7-Day Forecast -->
+  <div class="section-title">7-Day Forecast</div>
+  <div class="forecast-container" id="forecast-container"></div>
 
-  <script>
-    function toggleDropdown() {
-      var dropdown = document.getElementById('kharianDropdown');
-      dropdown.style.display = (dropdown.style.display === 'block') ? 'none' : 'block';
-    }
-    window.onclick = function(event) {
-      if (!event.target.matches('.dropdown button')) {
-        var dropdown = document.getElementById('kharianDropdown');
-        if (dropdown) dropdown.style.display = 'none';
-      }
-    }
-  </script>
+  <!-- Interactive Map -->
+  <div class="section-title">Location Map</div>
+  <div id="map"></div>
+</div>
 
-  <h1>Bhagwal, in Kharian Tehsil, Gujrat District, Punjab, Pakistan</h1>
-  <p>Bhagwal is a village and union council located in <b>Kharian Tehsil of Gujrat District, Punjab, Pakistan</b>. It is part of Union Council 92.</p>
+<footer>
+  <p>Weather data by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo.com</a> | Official Portal: <a href="https://bhagwal.pk" target="_blank">bhagwal.pk</a></p>
+  <p>© 2026 Bhagwal Digital Village Initiative</p>
+</footer>
 
-  <h2>Google Map of Bhagwal</h2>
-  <iframe
-    src="https://www.google.com/maps?q=Bhagwal,+Kharian,+Gujrat,+Pakistan&output=embed&z=15"
-    width="100%" height="400" allowfullscreen="" loading="lazy" title="Bhagwal, Pakistan">
-  </iframe>
+<script src="https://unpkg.com"></script>
+<script>
+  // Bhagwal Coordinates
+  const bhagwal = { name: "Bhagwal, Kharian", lat: 32.8214, lon: 73.9552 };
 
-  <h2>Population of Bhagwal</h2>
-  <table>
-    <tr><th>Particulars</th><th>Total</th><th>Male</th><th>Female</th></tr>
-    <tr><td>Total Population</td><td></td><td></td><td></td></tr>
-    <tr><td>Child Population (0–6 yrs)</td><td></td><td></td><td></td></tr>
-    <tr><td>Literate Population</td><td></td><td></td><td></td></tr>
-    <tr><td>Illiterate Population</td><td></td><td></td><td></td></tr>
-    <tr><td>Households</td><td colspan="3"></td></tr>
-  </table>
+  // Initialize Leaflet Map
+  const map = L.map('map').setView([bhagwal.lat, bhagwal.lon], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© OpenStreetMap contributors'
+  }).addTo(map);
+  L.marker([bhagwal.lat, bhagwal.lon]).addTo(map)
+    .bindPopup(`<b>${bhagwal.name}</b><br>Gujrat District, Punjab`)
+    .openPopup();
 
-  <h2>Connectivity</h2>
-  <ul>
-    <li>Public Bus Service: Available within 5 km</li>
-    <li>Private Bus Service: Available within 5 km</li>
-    <li>Nearest Railway Station: Lala Musa Railway Junction</li>
-  </ul>
+  // Convert WMO Weather Codes to Text & Emoji Icons
+  function getWeatherDetails(code) {
+    if (code === 0) return { label: "Clear Sky", icon: "☀️" };
+    if (code >= 1 && code <= 3) return { label: "Partly Cloudy", icon: "⛅" };
+    if (code === 45 || code === 48) return { label: "Foggy", icon: "🌫️" };
+    if (code >= 51 && code <= 67) return { label: "Rain", icon: "🌧️" };
+    if (code >= 71 && code <= 77) return { label: "Snow", icon: "❄️" };
+    if (code >= 80 && code <= 82) return { label: "Showers", icon: "🌦️" };
+    if (code >= 95) return { label: "Thunderstorm", icon: "⛈️" };
+    return { label: "Clear", icon: "🌤️" };
+  }
 
-  <h2>Nearby Villages</h2>
-  <ul>
-    <li>Guliana</li>
-    <li>Dham</li>
-    <li>Chak Bakhtawar</li>
-    <li>Dhall Gujjar</li>
-    <li>Golra Hashim</li>
-    <li>Other villages within 5-10 km radius</li>
-  </ul>
+  // Fetch Weather Directly from Open-Meteo (100% Free, No API Key)
+  const apiUrl = `https://open-meteo.com{bhagwal.lat}&longitude=${bhagwal.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FKarachi`;
 
-  <h2>FAQ</h2>
-  <div class="faq">
-    <p><b>Where is Bhagwal located?</b> Bhagwal is located in Kharian Tehsil, Gujrat District, Punjab, Pakistan.</p>
-    
-    
-  </div>
+  fetch(apiUrl)
+    .then(res => {
+      if (!res.ok) throw new Error("Weather service unavailable");
+      return res.json();
+    })
+    .then(data => {
+      // 1. Render Current Weather
+      const current = data.current;
+      const currentInfo = getWeatherDetails(current.weather_code);
+      document.getElementById("current-weather").innerHTML = `
+        <div>
+          <div style="font-size:0.9rem; color:#64748b;">Current Weather in Bhagwal</div>
+          <div class="current-temp">${Math.round(current.temperature_2m)}°C</div>
+          <div class="current-details">
+            <strong>${currentInfo.label}</strong> • Feels like ${Math.round(current.apparent_temperature)}°C<br>
+            Humidity: ${current.relative_humidity_2m}% • Wind: ${current.wind_speed_10m} km/h
+          </div>
+        </div>
+        <div class="current-icon">${currentInfo.icon}</div>
+      `;
 
-  <footer>
-    &copy; 2025 Bhagwal Digital Village Project. All rights reserved. <br>
-    <a href="https://vici.org/vici/101059/?lang=en" target="_blank">Vici.org</a> | 
-    <a href="https://en.wikipedia.org/wiki/Bhagwal, Gujrat" target="_blank">Wikipedia</a>
-  </footer>
+      // 2. Render 7-Day Forecast
+      const forecastContainer = document.getElementById("forecast-container");
+      forecastContainer.innerHTML = "";
+
+      data.daily.time.forEach((dateStr, index) => {
+        const date = new Date(dateStr);
+        const dayName = index === 0 ? "Today" : date.toLocaleDateString('en-US', { weekday: 'short' });
+        const maxTemp = Math.round(data.daily.temperature_2m_max[index]);
+        const minTemp = Math.round(data.daily.temperature_2m_min[index]);
+        const info = getWeatherDetails(data.daily.weather_code[index]);
+
+        const card = document.createElement("div");
+        card.className = "widget-card";
+        card.innerHTML = `
+          <div class="day">${dayName}</div>
+          <div class="icon">${info.icon}</div>
+          <div class="temp">${maxTemp}° / ${minTemp}°</div>
+          <div class="desc">${info.label}</div>
+        `;
+        forecastContainer.appendChild(card);
+      });
+    })
+    .catch(err => {
+      console.error(err);
+      document.getElementById("current-weather").innerHTML = 
+        `<p class="error-msg">Unable to load Bhagwal weather right now. Please refresh the page.</p>`;
+    });
+</script>
 
 </body>
 </html>
