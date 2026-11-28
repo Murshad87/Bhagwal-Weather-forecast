@@ -135,7 +135,7 @@
   }
 
   // Fetch Weather Directly from Open-Meteo (100% Free, No API Key)
-  const apiUrl = `https://open-meteo.com{bhagwal.lat}&longitude=${bhagwal.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FKarachi`;
+  const apiUrl = `https://open-meteo.com?...{bhagwal.lat}&longitude=${bhagwal.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FKarachi`;
 
   fetch(apiUrl)
     .then(res => {
